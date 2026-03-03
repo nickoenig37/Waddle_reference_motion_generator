@@ -82,7 +82,7 @@ UV_LINK_MODE=copy uv run scripts/auto_waddle.py \
 
 This will generate ~350 motions (the exact number depends on your `auto_gait.json` sweep parameters).
 **Estimated time**: 15-45 minutes depending on CPU.
-
+- if you ctrl+C the terminal you run this in though it will restart next time you run it! 
 
 Optional flags:
 - `-j N` — number of parallel jobs (speeds up generation)
@@ -95,5 +95,5 @@ Optional flags:
 ### Step 5: Fit Polynomials
 ```bash
 UV_LINK_MODE=copy uv run scripts/fit_poly.py \
-    -d ./waddle_v2_motions
+    --ref_motion ./waddle_v2_motions
 ```
