@@ -7,3 +7,6 @@ tmp/*
 **/log/*
 waddle_v2_motions/*
 waddle_v2_tests/*
+.venv/*
+.venv
+waddle_v2_motions_*

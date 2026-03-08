@@ -77,7 +77,7 @@ Then generate the sweep:
 UV_LINK_MODE=copy uv run scripts/auto_waddle.py \
     --duck waddle_v2 \
     --sweep \
-    --output_dir ./waddle_v2_motions
+    --output_dir ./waddle_v2_motions_medium
 ```
 
 This will generate ~350 motions (the exact number depends on your `auto_gait.json` sweep parameters).

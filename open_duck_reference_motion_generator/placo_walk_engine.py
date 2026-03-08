@@ -27,7 +27,12 @@ class PlacoWalkEngine:
         self.ignore_feet_contact = ignore_feet_contact
 
         robot_type = asset_path.split("/")[-1]
-        if robot_type in ["open_duck_mini", "go_bdx", "waddle", "waddle_v2"]:
+        # Knee limit conventions:
+        # - open_duck_mini/go_bdx: negative angles = forward knee bend
+        # - open_duck_mini_v2: positive angles = forward knee bend  
+        # - waddle/waddle_v2: BOTH knees use negative angles = forward bend
+        #   (right knee has rpy="pi 0 0" which flips the frame)
+        if robot_type in ["open_duck_mini", "go_bdx"]:
             knee_limits = knee_limits or [-0.2, -0.01]
         else:
             knee_limits = knee_limits or [0.2, 0.01]
@@ -49,6 +54,10 @@ class PlacoWalkEngine:
         self.solver.enable_joint_limits(False)
         self.solver.dt = DT / REFINE
 
+        # For waddle_v2: BOTH knees have their frames set up so negative angles = forward bend
+        # Left knee: rpy="0 0 0" with axis="0 0 1", negative = forward
+        # Right knee: rpy="pi 0 0" with axis="0 0 1", the frame flip makes negative = forward  
+        # So both knees should use the SAME (negative) limits to bend forward
         self.robot.set_joint_limits("left_knee", *knee_limits)
         self.robot.set_joint_limits("right_knee", *knee_limits)
 

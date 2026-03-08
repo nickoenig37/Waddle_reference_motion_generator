@@ -15,8 +15,25 @@ This repository generates **reference walking motions** for duck-like bipedal ro
 
 ---
 ## Main file you're going to run:
+First, Open up WSL:
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+source ~/.local/bin/env
+```
+Then Sync dependencies:
+```bash
+UV_LINK_MODE=copy uv sync
+```
+Then you can run the file needed to actually start things up:
 ```bash
 uv run open_duck_reference_motion_generator/gait_playground.py --duck waddle_v2
+```
+
+To start with presets run:
+```bash
+UV_LINK_MODE=copy uv run open_duck_reference_motion_generator/gait_playground.py \
+    --duck waddle_v2 \
+    --preset open_duck_reference_motion_generator/robots/waddle_v2/placo_presets/medium.json
 ```
 
 ## Key Files

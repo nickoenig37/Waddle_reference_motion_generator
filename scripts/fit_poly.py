@@ -75,4 +75,4 @@ for file in all_files:
     all_coefficients[name] = fit_ref_motion(file)
 
 
-pickle.dump(all_coefficients, open("polynomial_coefficients.pkl", "wb"))
+pickle.dump(all_coefficients, open("polynomial_coefficients_11degtrunk_inverted.pkl", "wb"))
